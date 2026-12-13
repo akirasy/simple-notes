@@ -1,7 +1,7 @@
 ---
 title  : Common System File
 layout : default
-parent : Gentoo Linux
+parent : Gentoo
 ---
 
 # {{ page.title }}

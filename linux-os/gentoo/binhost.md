@@ -1,7 +1,7 @@
 ---
 title  : Gentoo Binary Packages
 layout : default
-parent : Gentoo Linux
+parent : Gentoo
 ---
 
 # {{ page.title }}

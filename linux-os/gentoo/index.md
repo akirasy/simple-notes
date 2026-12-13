@@ -1,6 +1,7 @@
 ---
-title        : Gentoo Linux
+title        : Gentoo
 layout       : default
+parent       : Linux OS
 ---
 
 # {{ page.title }}
