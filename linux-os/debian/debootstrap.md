@@ -141,7 +141,17 @@ chroot /mnt/debian /bin/bash --login
 
 Choose **one** of the two paths below depending on whether Debian or another OS (such as Gentoo) owns the bootloader.
 
-### Option A: Bootloader Managed by Another OS (Do NOT Install GRUB)
+### Option A: Install GRUB Inside Debian (Standalone / Debian-Managed Boot)
+
+If Debian is managing its own UEFI GRUB bootloader (with `/boot/efi` mounted):
+
+```bash
+apt install -y grub-efi-amd64
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian
+update-grub
+```
+
+### Option B: Bootloader Managed by Another OS (Do NOT Install GRUB)
 
 When another OS (like Gentoo) manages GRUB on the EFI System Partition:
 * **Do not** install `grub-efi-amd64`, `grub-pc`, or `grub-common` inside Debian.
@@ -171,15 +181,66 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 > Tip: You can also keep `/boot/vmlinuz-current` and `/boot/initrd.img-current` symlinks in Debian updated via a `DPkg::Post-Invoke` hook so `40_custom` doesn't need version edits on every kernel update.
 
-### Option B: Install GRUB Inside Debian (Standalone / Debian-Managed Boot)
+---
 
-If Debian is managing its own UEFI GRUB bootloader (with `/boot/efi` mounted):
+## Graphics Firmware & Drivers (AMD & NVIDIA)
+
+Make sure `contrib`, `non-free`, and `non-free-firmware` are enabled in `/etc/apt/sources.list` (Step 4 above) before installing.
+
+### AMD
+
+AMD GPUs use the open-source `amdgpu` kernel driver, which requires non-free firmware blobs:
 
 ```bash
-apt install -y grub-efi-amd64
-grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian
-update-grub
+apt install -y firmware-amd-graphics
 ```
+
+> Optional (for 3D/Vulkan desktop acceleration): `apt install -y libgl1-mesa-dri mesa-vulkan-drivers`
+
+### NVIDIA (Proprietary)
+
+The proprietary NVIDIA driver requires kernel headers so DKMS can build the kernel module against `linux-image-amd64`:
+
+```bash
+apt install -y linux-headers-amd64 nvidia-driver
+```
+
+> **Notes:**
+> * `nvidia-driver` automatically blacklists `nouveau` and updates the initramfs.
+> * If you also need additional non-free firmware (e.g., for audio/network or auxiliary devices), install `firmware-misc-nonfree`.
+
+### 32-bit Libraries (for Steam / Gaming)
+
+Enable the `i386` multiarch architecture and update package lists:
+
+```bash
+dpkg --add-architecture i386
+apt update
+```
+
+Then install the 32-bit graphics libraries matching your GPU:
+
+* **AMD (Mesa):**
+  ```bash
+  apt install -y libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386
+  ```
+* **NVIDIA (Proprietary):**
+  ```bash
+  apt install -y nvidia-driver-libs:i386
+  ```
+
+---
+
+## Desktop Environment (Optional)
+
+If you want to install a desktop environment (e.g., GNOME, KDE Plasma, Xfce) from inside the `chroot`, install and run `tasksel`:
+
+```bash
+apt install -y tasksel
+tasksel
+```
+
+Select your preferred desktop environment from the interactive menu and confirm.
 
 ---
 
