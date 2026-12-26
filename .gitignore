@@ -2,6 +2,7 @@
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
+_site/
 
 # Bundler local path & gems directory
 Gemfile.lock
