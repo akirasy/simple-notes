@@ -2,6 +2,7 @@ theme: just-the-docs
 
 url: "https://akirasy.github.io"
 baseurl: "/simple-notes"
+favicon_ico: "/assets/images/favicon.ico"
 
 title: Simple Notes
 description: A quick note of documentations
