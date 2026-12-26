@@ -1,7 +1,7 @@
 ---
 title  : Grub Bootloader
 layout : default
-parent : Linux Configs
+parent : Settings & Configs
 ---
 
 # {{ page.title }}

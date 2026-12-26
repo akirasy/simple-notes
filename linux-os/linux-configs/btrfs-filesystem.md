@@ -1,7 +1,7 @@
 ---
 title  : Btrfs Filesystem
 layout : default
-parent : Gentoo
+parent : Settings & Configs
 ---
 
 # {{ page.title }}

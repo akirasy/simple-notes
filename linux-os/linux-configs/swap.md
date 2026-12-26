@@ -1,7 +1,7 @@
 ---
 title  : Linux Swap
 layout : default
-parent : Linux Configs
+parent : Settings & Configs
 ---
 
 # {{ page.title }}

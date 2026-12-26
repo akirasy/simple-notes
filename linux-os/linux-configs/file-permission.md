@@ -1,7 +1,7 @@
 ---
 title  : File permissions
 layout : default
-parent : Linux Configs
+parent : Settings & Configs
 ---
 
 # {{ page.title }}

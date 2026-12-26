@@ -1,6 +1,7 @@
 ---
-title        : Linux Configs
+title        : Settings & Configs
 layout       : default
+parent       : Linux OS
 has_children : true
 ---
 
