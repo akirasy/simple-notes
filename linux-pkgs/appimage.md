@@ -53,7 +53,7 @@ if [ -z "$APP_NAME" ]; then
 fi
 
 # Define directories based on your structure
-BASE_APPS_DIR="$HOME/Appimages"
+BASE_APPS_DIR="$HOME/Apps"
 APP_DIR="$BASE_APPS_DIR/$APP_NAME"
 DESKTOP_DIR="$HOME/.local/share/applications"
 ICONS_DIR="$HOME/.local/share/icons"
@@ -61,7 +61,7 @@ ICONS_DIR="$HOME/.local/share/icons"
 mkdir -p "$APP_DIR" "$DESKTOP_DIR" "$ICONS_DIR"
 
 echo "==> Moving AppImage to $APP_DIR..."
-cp "$APPIMAGE_PATH" "$APP_DIR/"
+mv "$APPIMAGE_PATH" "$APP_DIR/"
 PERMANENT_PATH="$APP_DIR/$FILENAME"
 chmod +x "$PERMANENT_PATH"
 
