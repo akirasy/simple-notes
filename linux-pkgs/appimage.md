@@ -24,7 +24,7 @@ To keep your system organized:
 
 ## Automation Script
 
-Save the following script as `install-appimage.sh`, make it executable (`chmod +x install-appimage.sh`), and run it whenever you want to register a new AppImage. 
+Save the following script as `appimage-install.sh`, make it executable (`chmod +x appimage-install.sh`), and run it whenever you want to register a new AppImage. 
 
 It automatically extracts the `.desktop` file and icon, relocates the binary into a dedicated folder, creates a clean version-agnostic symlink, and registers it with your desktop environment.
 
@@ -103,6 +103,9 @@ while IFS= read -r line; do
     if [[ "$line" =~ ^Exec= ]]; then
         # Point Exec to the symlink instead of the versioned file name
         echo "Exec=\"$SYMLINK_PATH\" %U"
+    elif [[ "$line" =~ ^TryExec= ]]; then
+        # Skip TryExec so it doesn't break the .desktop entry
+        continue
     elif [[ "$line" =~ ^Icon= ]]; then
         echo "Icon=$ICON_SETTING"
     else
